@@ -1,12 +1,58 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Dark mode defaults */
+  --background: #0b0c10;
+  --foreground: #e6e7eb;
+  --muted: #a1a6b2;
+  --panel: #0f1116;
+  --panel-2: #0c0f15;
+  --card: #11141b;
+  --border: #1e2430;
+  --accent: #22d3ee; /* cyan-400 */
+  --accent-2: #a78bfa; /* violet-400 */
+  --accent-gradient: linear-gradient(135deg, var(--accent), var(--accent-2));
+  --glow: 0 0 0 1px rgba(34, 211, 238, 0.2), 0 0 40px rgba(167, 139, 250, 0.08);
+  --shadow-lg: 0 15px 40px rgba(0, 0, 0, 0.35);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --bg-glow-cyan: rgba(34, 211, 238, 0.06);
+  --bg-glow-violet: rgba(167, 139, 250, 0.05);
+  --surface-1: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.05),
+    rgba(255, 255, 255, 0.02)
+  );
+  --surface-2: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.03)
+  );
+  --translucent: rgba(255, 255, 255, 0.04);
+  --hover: rgba(255, 255, 255, 0.06);
 }
 
-@media (prefers-color-scheme: dark) {
+/* Optional: light fallback for users forcing light */
+@media (prefers-color-scheme: light) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #f8fafc;
+    --foreground: #0b1220;
+    --muted: #4b5563;
+    --panel: #ffffff;
+    --panel-2: #f6f8fb;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --accent: #0ea5e9;
+    --accent-2: #8b5cf6;
+    --accent-gradient: linear-gradient(135deg, var(--accent), var(--accent-2));
+    --glow: 0 0 0 1px rgba(14, 165, 233, 0.18),
+      0 0 30px rgba(139, 92, 246, 0.07);
+    --shadow-lg: 0 15px 40px rgba(2, 6, 23, 0.08);
+    --bg-glow-cyan: rgba(14, 165, 233, 0.1);
+    --bg-glow-violet: rgba(139, 92, 246, 0.08);
+    --surface-1: linear-gradient(180deg, #ffffff, #fbfdff);
+    --surface-2: linear-gradient(180deg, #ffffff, #f6f8fb);
+    --translucent: rgba(2, 6, 23, 0.04);
+    --hover: rgba(2, 6, 23, 0.06);
   }
 }
 
@@ -18,7 +64,17 @@ body {
 
 body {
   color: var(--foreground);
-  background: var(--background);
+  background: radial-gradient(
+      1200px 600px at 10% -10%,
+      var(--bg-glow-cyan),
+      transparent 40%
+    ),
+    radial-gradient(
+      1000px 500px at 110% 10%,
+      var(--bg-glow-violet),
+      transparent 40%
+    ),
+    var(--background);
   font-family: Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -35,8 +91,63 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
+html {
+  color-scheme: dark;
+}
+
+/* Manual theme override via data-theme attribute */
+html[data-theme="dark"] {
+  --background: #0b0c10;
+  --foreground: #e6e7eb;
+  --muted: #a1a6b2;
+  --panel: #0f1116;
+  --panel-2: #0c0f15;
+  --card: #11141b;
+  --border: #1e2430;
+  --accent: #22d3ee;
+  --accent-2: #a78bfa;
+  --accent-gradient: linear-gradient(135deg, var(--accent), var(--accent-2));
+  --glow: 0 0 0 1px rgba(34, 211, 238, 0.2), 0 0 40px rgba(167, 139, 250, 0.08);
+  --shadow-lg: 0 15px 40px rgba(0, 0, 0, 0.35);
+  --bg-glow-cyan: rgba(34, 211, 238, 0.06);
+  --bg-glow-violet: rgba(167, 139, 250, 0.05);
+  --surface-1: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.05),
+    rgba(255, 255, 255, 0.02)
+  );
+  --surface-2: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.03)
+  );
+  --translucent: rgba(255, 255, 255, 0.04);
+  --hover: rgba(255, 255, 255, 0.06);
+}
+
+html[data-theme="light"] {
+  --background: #f8fafc;
+  --foreground: #0b1220;
+  --muted: #4b5563;
+  --panel: #ffffff;
+  --panel-2: #f6f8fb;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --accent: #0ea5e9;
+  --accent-2: #8b5cf6;
+  --accent-gradient: linear-gradient(135deg, var(--accent), var(--accent-2));
+  --glow: 0 0 0 1px rgba(14, 165, 233, 0.18), 0 0 30px rgba(139, 92, 246, 0.07);
+  --shadow-lg: 0 15px 40px rgba(2, 6, 23, 0.08);
+  --bg-glow-cyan: rgba(14, 165, 233, 0.1);
+  --bg-glow-violet: rgba(139, 92, 246, 0.08);
+  --surface-1: linear-gradient(180deg, #ffffff, #fbfdff);
+  --surface-2: linear-gradient(180deg, #ffffff, #f6f8fb);
+  --translucent: rgba(2, 6, 23, 0.04);
+  --hover: rgba(2, 6, 23, 0.06);
+}
+
+@media (prefers-color-scheme: light) {
   html {
-    color-scheme: dark;
+    color-scheme: light;
   }
 }
